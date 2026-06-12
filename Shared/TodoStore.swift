@@ -5,14 +5,21 @@ import SwiftData
 enum TodoStore {
     static let appGroupID = "group.io.bearrr.dstd"
 
-    /// Falls back to the app's own container if the group entitlement is
-    /// missing (e.g. signing without capabilities), so the app still works —
-    /// the widget just won't see data in that case.
+    /// iOS shares the store with the widget through the App Group. The mac
+    /// app has no widget and no group entitlement — its sandbox denies the
+    /// group container path (writes fail and the app silently degrades to an
+    /// in-memory store), so it uses its own Application Support instead.
     static var storeURL: URL {
+        #if os(macOS)
+        let directory = URL.applicationSupportDirectory
+        try? FileManager.default.createDirectory(at: directory, withIntermediateDirectories: true)
+        return directory.appendingPathComponent("Todo.store")
+        #else
         if let group = FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: appGroupID) {
             return group.appendingPathComponent("Todo.store")
         }
         return URL.applicationSupportDirectory.appendingPathComponent("Todo.store")
+        #endif
     }
 
     static func configuration() -> ModelConfiguration {
