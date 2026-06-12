@@ -37,6 +37,7 @@
 /* Begin PBXFileReference section */
 		AA00000000000000000000A5 /* Todo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Todo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		AA00000000000000000000D3 /* TodoWidgetExtension.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = TodoWidgetExtension.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		AA00000000000000000000E3 /* Todo.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = Todo.app; sourceTree = BUILT_PRODUCTS_DIR; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -78,6 +79,16 @@
 			path = Shared;
 			sourceTree = "<group>";
 		};
+		AA00000000000000000000E1 /* TodoMac */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = TodoMac;
+			sourceTree = "<group>";
+		};
+		AA00000000000000000000E2 /* SharedUI */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = SharedUI;
+			sourceTree = "<group>";
+		};
 /* End PBXFileSystemSynchronizedRootGroup section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -95,6 +106,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA00000000000000000000E6 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
@@ -104,6 +122,8 @@
 				AA00000000000000000000A1 /* Todo */,
 				AA00000000000000000000D1 /* TodoWidget */,
 				AA00000000000000000000D2 /* Shared */,
+				AA00000000000000000000E2 /* SharedUI */,
+				AA00000000000000000000E1 /* TodoMac */,
 				AA00000000000000000000A4 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -113,6 +133,7 @@
 			children = (
 				AA00000000000000000000A5 /* Todo.app */,
 				AA00000000000000000000D3 /* TodoWidgetExtension.appex */,
+				AA00000000000000000000E3 /* TodoMac.app */,
 			);
 			name = Products;
 			sourceTree = "<group>";
@@ -137,6 +158,7 @@
 			fileSystemSynchronizedGroups = (
 				AA00000000000000000000A1 /* Todo */,
 				AA00000000000000000000D2 /* Shared */,
+				AA00000000000000000000E2 /* SharedUI */,
 			);
 			name = Todo;
 			packageProductDependencies = (
@@ -167,6 +189,30 @@
 			productName = TodoWidgetExtension;
 			productReference = AA00000000000000000000D3 /* TodoWidgetExtension.appex */;
 			productType = "com.apple.product-type.app-extension";
+		};
+		AA00000000000000000000E4 /* TodoMac */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = AA00000000000000000000E8 /* Build configuration list for PBXNativeTarget "TodoMac" */;
+			buildPhases = (
+				AA00000000000000000000E5 /* Sources */,
+				AA00000000000000000000E6 /* Frameworks */,
+				AA00000000000000000000E7 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				AA00000000000000000000D2 /* Shared */,
+				AA00000000000000000000E1 /* TodoMac */,
+				AA00000000000000000000E2 /* SharedUI */,
+			);
+			name = TodoMac;
+			packageProductDependencies = (
+			);
+			productName = TodoMac;
+			productReference = AA00000000000000000000E3 /* TodoMac.app */;
+			productType = "com.apple.product-type.application";
 		};
 /* End PBXNativeTarget section */
 
@@ -199,6 +245,7 @@
 			targets = (
 				AA00000000000000000000A6 /* Todo */,
 				AA00000000000000000000D4 /* TodoWidgetExtension */,
+				AA00000000000000000000E4 /* TodoMac */,
 			);
 		};
 /* End PBXProject section */
@@ -218,6 +265,13 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
+		AA00000000000000000000E7 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
 /* End PBXResourcesBuildPhase section */
 
 /* Begin PBXSourcesBuildPhase section */
@@ -229,6 +283,13 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 		AA00000000000000000000D5 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		AA00000000000000000000E5 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
@@ -413,6 +474,60 @@
 			};
 			name = Release;
 		};
+		AA00000000000000000000E9 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TodoMac/TodoMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9XG3RHCQN;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Todo;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.bearrr.dstd.mac;
+				PRODUCT_NAME = Todo;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Debug;
+		};
+		AA00000000000000000000EA /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = TodoMac/TodoMac.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				COMBINE_HIDPI_IMAGES = YES;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = C9XG3RHCQN;
+				ENABLE_HARDENED_RUNTIME = YES;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = Todo;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				MACOSX_DEPLOYMENT_TARGET = 14.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = io.bearrr.dstd.mac;
+				PRODUCT_NAME = Todo;
+				SDKROOT = macosx;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+			};
+			name = Release;
+		};
 /* End XCBuildConfiguration section */
 
 /* Begin XCConfigurationList section */
@@ -439,6 +554,15 @@
 			buildConfigurations = (
 				AA00000000000000000000D9 /* Debug */,
 				AA00000000000000000000DA /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		AA00000000000000000000E8 /* Build configuration list for PBXNativeTarget "TodoMac" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				AA00000000000000000000E9 /* Debug */,
+				AA00000000000000000000EA /* Release */,
 			);
 			defaultConfigurationIsVisible = 0;
 			defaultConfigurationName = Release;
