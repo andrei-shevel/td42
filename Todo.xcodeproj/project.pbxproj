@@ -44,7 +44,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
-				Todo.entitlements,
 			);
 			target = AA00000000000000000000A6 /* Todo */;
 		};
@@ -52,7 +51,6 @@
 			isa = PBXFileSystemSynchronizedBuildFileExceptionSet;
 			membershipExceptions = (
 				Info.plist,
-				TodoWidget.entitlements,
 			);
 			target = AA00000000000000000000D4 /* TodoWidgetExtension */;
 		};
@@ -172,14 +170,6 @@
 		};
 /* End PBXNativeTarget section */
 
-/* Begin PBXTargetDependency section */
-		AA00000000000000000000DE /* PBXTargetDependency */ = {
-			isa = PBXTargetDependency;
-			target = AA00000000000000000000D4 /* TodoWidgetExtension */;
-			targetProxy = AA00000000000000000000DD /* PBXContainerItemProxy */;
-		};
-/* End PBXTargetDependency section */
-
 /* Begin PBXProject section */
 		AA00000000000000000000AA /* Project object */ = {
 			isa = PBXProject;
@@ -246,6 +236,14 @@
 			runOnlyForDeploymentPostprocessing = 0;
 		};
 /* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		AA00000000000000000000DE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = AA00000000000000000000D4 /* TodoWidgetExtension */;
+			targetProxy = AA00000000000000000000DD /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
 
 /* Begin XCBuildConfiguration section */
 		AA00000000000000000000B1 /* Debug */ = {

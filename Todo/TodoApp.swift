@@ -7,30 +7,49 @@ struct TodoApp: App {
 
     init() {
         Self.migrateLegacyStoreIfNeeded()
-        let config = TodoStore.configuration()
         do {
-            container = try ModelContainer(for: TodoItem.self, configurations: config)
+            container = try TodoStore.makeContainer()
         } catch {
             // The store is likely corrupted or schema-incompatible. Task data
             // is recoverable by the user (it's a todo list), so prefer a fresh
             // store over crashing on launch.
             Self.removeStore(at: TodoStore.storeURL)
-            if let fresh = try? ModelContainer(for: TodoItem.self, configurations: config) {
+            if let fresh = try? TodoStore.makeContainer() {
                 container = fresh
             } else {
                 // Last resort: keep the app usable for this session without persistence.
                 let memoryOnly = ModelConfiguration(isStoredInMemoryOnly: true)
-                container = try! ModelContainer(for: TodoItem.self, configurations: memoryOnly)
+                container = try! ModelContainer(for: TodoStore.schema, configurations: [memoryOnly])
             }
         }
+        Self.ensureDefaultList(in: container)
     }
 
     var body: some Scene {
         WindowGroup {
-            TodoListView()
+            RootView()
                 .preferredColorScheme(.dark)
         }
         .modelContainer(container)
+    }
+
+    /// Every task belongs to a list. Create the default list on first launch
+    /// and adopt any tasks created before lists existed.
+    private static func ensureDefaultList(in container: ModelContainer) {
+        let context = ModelContext(container)
+        let lists = (try? context.fetch(FetchDescriptor<TodoList>())) ?? []
+        let defaultList: TodoList
+        if let first = lists.min(by: { $0.sortOrder < $1.sortOrder }) {
+            defaultList = first
+        } else {
+            defaultList = TodoList(name: "TODO", colorHex: ListColor.defaultHex, sortOrder: 0)
+            context.insert(defaultList)
+        }
+        let orphans = (try? context.fetch(
+            FetchDescriptor<TodoItem>(predicate: #Predicate { $0.list == nil })
+        )) ?? []
+        for task in orphans { task.list = defaultList }
+        try? context.save()
     }
 
     /// Earlier builds kept the store at the SwiftData default location inside

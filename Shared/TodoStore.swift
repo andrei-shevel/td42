@@ -18,4 +18,10 @@ enum TodoStore {
     static func configuration() -> ModelConfiguration {
         ModelConfiguration(url: storeURL)
     }
+
+    static let schema = Schema([TodoItem.self, TodoList.self])
+
+    static func makeContainer() throws -> ModelContainer {
+        try ModelContainer(for: schema, configurations: [configuration()])
+    }
 }

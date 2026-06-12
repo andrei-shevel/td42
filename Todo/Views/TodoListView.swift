@@ -3,11 +3,38 @@ import SwiftData
 import WidgetKit
 
 struct TodoListView: View {
+    let list: TodoList
+    var onShowOverview: () -> Void
+    var onEditList: () -> Void
+    var canDeleteList: Bool
+    var onDeleteList: () -> Void
+
     @Environment(\.modelContext) private var context
-    @Query(sort: \TodoItem.sortOrder) private var tasks: [TodoItem]
+    /// Scoped to this list's tasks so each pager page only observes its own.
+    @Query private var tasks: [TodoItem]
+
+    init(
+        list: TodoList,
+        onShowOverview: @escaping () -> Void = {},
+        onEditList: @escaping () -> Void = {},
+        canDeleteList: Bool = true,
+        onDeleteList: @escaping () -> Void = {}
+    ) {
+        self.list = list
+        self.onShowOverview = onShowOverview
+        self.onEditList = onEditList
+        self.canDeleteList = canDeleteList
+        self.onDeleteList = onDeleteList
+        let uid = list.uid
+        _tasks = Query(
+            filter: #Predicate<TodoItem> { $0.list?.uid == uid },
+            sort: \TodoItem.sortOrder
+        )
+    }
 
     @State private var showCompleted = false
     @State private var confirmClearCompleted = false
+    @State private var confirmDeleteList = false
     @State private var editingItem: TodoItem?
     /// Tasks mid check-animation: ticked and struck through, but not yet
     /// filed under completed (the prototype waits 0.4s before moving them).
@@ -16,6 +43,7 @@ struct TodoListView: View {
     private var active: [TodoItem] { tasks.filter { !$0.done } }
     private var completed: [TodoItem] { tasks.filter(\.done) }
     private var listIsEmpty: Bool { showCompleted ? completed.isEmpty : active.isEmpty }
+    private var background: Color { Color(hex: list.colorHex) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -28,19 +56,36 @@ struct TodoListView: View {
                 taskList
             }
         }
-        .background(Theme.background)
+        .background(background.ignoresSafeArea())
         .safeAreaInset(edge: .bottom) {
             AddBar(editingItem: editingItem, onCommit: commit)
                 .padding(.bottom, 8)
-                .background(Theme.background)
+                .background(background)
+        }
+        .alert("Delete \"\(list.name)\"?", isPresented: $confirmDeleteList) {
+            Button("Delete", role: .destructive, action: onDeleteList)
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("This deletes the list and all of its tasks. This can't be undone.")
         }
     }
 
     // MARK: - Header
 
     private var header: some View {
-        HStack {
-            Text(showCompleted ? "TODO / COMPLETED" : "TODO")
+        HStack(spacing: 10) {
+            Button(action: onShowOverview) {
+                Image(systemName: "square.grid.2x2")
+                    .font(.system(size: 14))
+                    .foregroundStyle(.white.opacity(0.5))
+                    .frame(width: 32, height: 32)
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.borderless)
+            .padding(.leading, -8)
+            .accessibilityLabel("All lists")
+
+            Text(showCompleted ? "\(list.name.uppercased()) / COMPLETED" : list.name.uppercased())
                 .font(.system(size: 12, design: .monospaced))
                 .tracking(2)
                 .foregroundStyle(.white.opacity(0.4))
@@ -48,6 +93,10 @@ struct TodoListView: View {
             Spacer()
 
             Menu {
+                Button(action: onEditList) {
+                    Label("Edit list", systemImage: "square.and.pencil")
+                }
+
                 Button {
                     editingItem = nil
                     withAnimation(.easeInOut(duration: 0.25)) { showCompleted.toggle() }
@@ -59,9 +108,18 @@ struct TodoListView: View {
                 Button(role: .destructive) {
                     confirmClearCompleted = true
                 } label: {
-                    Label("Clear completed", systemImage: "trash")
+                    Label("Clear completed", systemImage: "eraser")
                 }
                 .disabled(completed.isEmpty)
+
+                Divider()
+
+                Button(role: .destructive) {
+                    confirmDeleteList = true
+                } label: {
+                    Label("Delete list", systemImage: "trash")
+                }
+                .disabled(!canDeleteList)
             } label: {
                 Image(systemName: "ellipsis")
                     .rotationEffect(.degrees(90))
@@ -120,6 +178,10 @@ struct TodoListView: View {
             editingItem = nil
         } else {
             add(text)
+            // A new task is only visible among active tasks — switch back.
+            if showCompleted {
+                withAnimation(.easeInOut(duration: 0.25)) { showCompleted = false }
+            }
         }
         refreshWidget()
     }
@@ -132,8 +194,9 @@ struct TodoListView: View {
     }
 
     private func add(_ text: String) {
-        let minOrder = tasks.map(\.sortOrder).min() ?? 0
-        let item = TodoItem(text: text, sortOrder: minOrder - 1)
+        let maxOrder = tasks.map(\.sortOrder).max() ?? 0
+        let item = TodoItem(text: text, sortOrder: maxOrder + 1)
+        item.list = list
         withAnimation(.easeOut(duration: 0.3)) {
             context.insert(item)
         }
@@ -190,14 +253,14 @@ struct TodoListView: View {
 private extension View {
     func listRowStyling() -> some View {
         self
-            .listRowBackground(Theme.background)
+            .listRowBackground(Color.clear)
             .listRowSeparatorTint(Theme.hairline)
             .listRowInsets(EdgeInsets(top: 0, leading: 24, bottom: 0, trailing: 24))
     }
 }
 
 #Preview {
-    TodoListView()
-        .modelContainer(for: TodoItem.self, inMemory: true)
+    RootView()
+        .modelContainer(for: [TodoItem.self, TodoList.self], inMemory: true)
         .preferredColorScheme(.dark)
 }
