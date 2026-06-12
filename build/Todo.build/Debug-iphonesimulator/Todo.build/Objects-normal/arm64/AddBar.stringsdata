@@ -1,0 +1,40 @@
+{
+  "source": "/Users/shevvy/Projects/todo/Todo/Views/AddBar.swift",
+  "tables": {
+    "Localizable": [
+      {
+        "comment": "",
+        "key": "Save task",
+        "location": {
+          "startingColumn": 45,
+          "startingLine": 44
+        }
+      },
+      {
+        "comment": "",
+        "key": "Add task",
+        "location": {
+          "startingColumn": 59,
+          "startingLine": 44
+        }
+      },
+      {
+        "comment": "",
+        "key": "✓",
+        "location": {
+          "startingColumn": 34,
+          "startingLine": 35
+        }
+      },
+      {
+        "comment": "",
+        "key": "+",
+        "location": {
+          "startingColumn": 42,
+          "startingLine": 35
+        }
+      }
+    ]
+  },
+  "version": 1
+}

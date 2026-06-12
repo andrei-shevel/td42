@@ -1,0 +1,99 @@
+{
+  "" : {
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Todo-primary.dia",
+    "emit-module-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Todo-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Todo-primary-emit-module.dia",
+    "pch" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Todo-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Todo-primary.swiftdeps"
+  },
+  "/Users/shevvy/Projects/todo/Todo/Models/TodoItem.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoItem.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoItem.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoItem.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoItem.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoItem.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoItem.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoItem.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoItem~partial.swiftmodule"
+  },
+  "/Users/shevvy/Projects/todo/Todo/Theme.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Theme.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Theme.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Theme.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Theme.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Theme.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Theme.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Theme.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/Theme~partial.swiftmodule"
+  },
+  "/Users/shevvy/Projects/todo/Todo/TodoApp.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoApp.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoApp.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoApp.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoApp.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoApp.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoApp.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoApp.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoApp~partial.swiftmodule"
+  },
+  "/Users/shevvy/Projects/todo/Todo/Views/AddBar.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/AddBar.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/AddBar.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/AddBar.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/AddBar.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/AddBar.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/AddBar.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/AddBar.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/AddBar~partial.swiftmodule"
+  },
+  "/Users/shevvy/Projects/todo/Todo/Views/EmptyStateView.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/EmptyStateView.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/EmptyStateView.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/EmptyStateView.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/EmptyStateView.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/EmptyStateView.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/EmptyStateView.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/EmptyStateView.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/EmptyStateView~partial.swiftmodule"
+  },
+  "/Users/shevvy/Projects/todo/Todo/Views/SquareCheckbox.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/SquareCheckbox.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/SquareCheckbox.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/SquareCheckbox.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/SquareCheckbox.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/SquareCheckbox.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/SquareCheckbox.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/SquareCheckbox.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/SquareCheckbox~partial.swiftmodule"
+  },
+  "/Users/shevvy/Projects/todo/Todo/Views/TaskRow.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TaskRow.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TaskRow.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TaskRow.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TaskRow.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TaskRow.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TaskRow.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TaskRow.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TaskRow~partial.swiftmodule"
+  },
+  "/Users/shevvy/Projects/todo/Todo/Views/TodoListView.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoListView.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoListView.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoListView.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoListView.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoListView.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoListView.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoListView.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/TodoListView~partial.swiftmodule"
+  },
+  "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/shevvy/Projects/todo/build/Todo.build/Debug-iphonesimulator/Todo.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}

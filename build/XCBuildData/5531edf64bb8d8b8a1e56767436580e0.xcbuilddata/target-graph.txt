@@ -1,0 +1,4 @@
+Target dependency graph (2 targets)
+Target 'Todo' in project 'Todo'
+➜ Explicit dependency on target 'TodoWidgetExtension' in project 'Todo'
+Target 'TodoWidgetExtension' in project 'Todo' (no dependencies)

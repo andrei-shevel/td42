@@ -1,0 +1,2 @@
+Target dependency graph (1 target)
+Target 'Todo' in project 'Todo' (no dependencies)
