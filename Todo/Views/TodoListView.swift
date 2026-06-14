@@ -93,10 +93,6 @@ struct TodoListView: View {
             Spacer()
 
             Menu {
-                Button(action: onEditList) {
-                    Label("Edit list", systemImage: "square.and.pencil")
-                }
-
                 Button {
                     editingItem = nil
                     withAnimation(.easeInOut(duration: 0.25)) { showCompleted.toggle() }
@@ -111,6 +107,10 @@ struct TodoListView: View {
                     Label("Clear completed", systemImage: "eraser")
                 }
                 .disabled(completed.isEmpty)
+
+                Button(action: onEditList) {
+                    Label("Edit list", systemImage: "square.and.pencil")
+                }
 
                 Divider()
 

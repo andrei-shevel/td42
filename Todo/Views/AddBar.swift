@@ -54,7 +54,10 @@ struct AddBar: View {
                 text = item.text
                 focused = true
             } else {
+                // Edit mode ended (saved or cancelled) — the keyboard stays
+                // down; don't let a stale focus flag re-summon it.
                 text = ""
+                focused = false
             }
         }
     }
@@ -100,6 +103,8 @@ private struct SubmitRetainingTextField: UIViewRepresentable {
         )
         if isFocused, !field.isFirstResponder, field.window != nil {
             DispatchQueue.main.async { field.becomeFirstResponder() }
+        } else if !isFocused, field.isFirstResponder {
+            DispatchQueue.main.async { field.resignFirstResponder() }
         }
     }
 
@@ -116,8 +121,12 @@ private struct SubmitRetainingTextField: UIViewRepresentable {
         func textFieldShouldReturn(_ field: UITextField) -> Bool {
             let isEmpty = (field.text ?? "").trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             if isEmpty || parent.dismissOnSubmit {
-                if !isEmpty { parent.onSubmit() }
+                // Clear the binding before resigning and submitting: the
+                // didEndEditing callback can arrive after SwiftUI re-renders,
+                // and a stale focused=true would re-summon the keyboard.
+                parent.isFocused = false
                 field.resignFirstResponder()
+                if !isEmpty { parent.onSubmit() }
             } else {
                 parent.onSubmit()
             }

@@ -51,6 +51,8 @@ struct MacAddBar: View {
                 .strokeBorder(Color.white.opacity(focused ? 0.18 : 0.08), lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 12))
+        .contentShape(Rectangle())
+        .onTapGesture { focused = true }
         .padding(.horizontal, 16)
         .onChange(of: editingItem?.persistentModelID) { _, _ in
             if let item = editingItem {
