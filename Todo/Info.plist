@@ -6,10 +6,10 @@
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>io.bearrr.dstd</string>
+			<string>io.bearrr.td42</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
-				<string>dstd</string>
+				<string>td42</string>
 			</array>
 		</dict>
 	</array>
