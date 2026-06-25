@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 ## What this is
 
-A minimalist dark-themed todo app for iOS and macOS, built in SwiftUI + SwiftData. One Xcode project, three targets:
+A minimalist todo app for iOS and macOS, built in SwiftUI + SwiftData. Monospaced-accent design that follows the system light/dark appearance. One Xcode project, three targets:
 
 - **Todo** — iOS app (`Todo/`)
 - **TodoMac** — macOS app (`TodoMac/`)
@@ -55,10 +55,10 @@ Widget taps deep-link via `dstd://list/<uid>`; `RootView.openDeepLink` handles t
 
 - **iOS** (`Todo/Views/`): `RootView` is a horizontal `TabView` pager — page 0 is the lists overview, then one page per list. Opens on the first list (selection starts at 1), not the overview.
 - **macOS** (`TodoMac/`): `MacRootView` + Mac-specific views; the Mac app does not use the iOS `Views/`.
-- Both apps force `.preferredColorScheme(.dark)`.
-- `Shared/Theme.swift` defines the palette. `ListColor.palette` is a fixed set of dark hue tints (default near-black) chosen so white-on-dark text stays readable on every list page. `Color(hex:)` lives here too.
+- Both apps follow the system light/dark appearance (only the SwiftUI `#Preview`s pin `.preferredColorScheme(.dark)`).
+- `Shared/Theme.swift` defines the palette. Every color is appearance-adaptive via `Color(light:dark:)` — `Theme.fg(_:)` replaces the prototype's hardcoded `Color.white.opacity(_)`. `ListColor` stores one dark-palette hex per list; in light mode that hue maps by palette index to a soft pastel (`lightPalette`) so text stays readable. Resolve list backgrounds through `ListColor.color(for:)`, never `Color(hex:)` directly. `Color(hex:)` lives here too.
 
 ## Conventions
 
-- This is a white-on-dark, monospaced-accent minimalist design lifted from an HTML prototype. Match the existing visual language (opacity-based whites, `Theme` colors, tracking on uppercased labels) rather than introducing new colors.
+- This is a monospaced-accent minimalist design lifted from an HTML prototype (originally white-on-dark, now appearance-adaptive). Match the existing visual language (opacity-based `Theme` colors, tracking on uppercased labels) rather than introducing new colors, and keep colors going through `Theme`/`ListColor` so they flip with the appearance.
 - When adding a data mutation in the iOS app, remember to `try? context.save()` and reload widget timelines.
