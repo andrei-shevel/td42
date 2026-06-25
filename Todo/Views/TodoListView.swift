@@ -74,7 +74,13 @@ struct TodoListView: View {
 
     private var header: some View {
         HStack(spacing: 10) {
-            Button(action: onShowOverview) {
+            Button {
+                // The AddBar text field can be first responder; switching
+                // pages doesn't drop it, so dismiss the keyboard explicitly.
+                UIApplication.shared.sendAction(
+                    #selector(UIResponder.resignFirstResponder), to: nil, from: nil, for: nil)
+                onShowOverview()
+            } label: {
                 Image(systemName: "square.grid.2x2")
                     .font(.system(size: 14))
                     .foregroundStyle(.white.opacity(0.5))
