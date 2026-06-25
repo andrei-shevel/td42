@@ -18,7 +18,7 @@ struct ListsOverviewView: View {
                 Text("LISTS")
                     .font(.system(size: 12, design: .monospaced))
                     .tracking(2)
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(Theme.fg(0.4))
                 Spacer()
             }
             .padding(.horizontal, 24)
@@ -54,14 +54,14 @@ struct ListsOverviewView: View {
         VStack {
             Text("+")
                 .font(.system(size: 22, design: .monospaced))
-                .foregroundStyle(.white.opacity(0.35))
+                .foregroundStyle(Theme.fg(0.35))
         }
         .frame(maxWidth: .infinity)
         .frame(height: 96)
         .overlay(
             RoundedRectangle(cornerRadius: 16)
                 .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [5, 5]))
-                .foregroundStyle(.white.opacity(0.18))
+                .foregroundStyle(Theme.fg(0.18))
         )
         .contentShape(Rectangle())
     }
@@ -81,15 +81,15 @@ private struct ListTile: View {
 
             Text(String(format: "%02d", list.tasks.filter { !$0.done }.count))
                 .font(.system(size: 12, design: .monospaced))
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(Theme.fg(0.4))
         }
         .padding(14)
         .frame(maxWidth: .infinity, alignment: .leading)
         .frame(height: 96)
-        .background(Color(hex: list.colorHex).brightness(0.03))
+        .background(ListColor.color(for: list.colorHex).brightness(0.03))
         .overlay(
             RoundedRectangle(cornerRadius: 16)
-                .strokeBorder(Color.white.opacity(0.10), lineWidth: 1)
+                .strokeBorder(Theme.fg(0.10), lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 16))
     }

@@ -112,7 +112,7 @@ struct TodoWidgetEntryView: View {
             Text(entry.listName.uppercased())
                 .font(.system(size: 11, design: .monospaced))
                 .tracking(2)
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(Theme.fg(0.4))
                 .lineLimit(1)
 
             if entry.tasks.isEmpty {
@@ -120,14 +120,14 @@ struct TodoWidgetEntryView: View {
                 Text("all clear")
                     .font(.system(size: 11, design: .monospaced))
                     .tracking(1)
-                    .foregroundStyle(.white.opacity(0.32))
+                    .foregroundStyle(Theme.fg(0.32))
                     .frame(maxWidth: .infinity, alignment: .center)
                 Spacer()
             } else {
                 ForEach(entry.tasks, id: \.self) { task in
                     HStack(spacing: 8) {
                         RoundedRectangle(cornerRadius: 3)
-                            .strokeBorder(Color.white.opacity(0.32), lineWidth: 1.3)
+                            .strokeBorder(Theme.fg(0.32), lineWidth: 1.3)
                             .frame(width: 12, height: 12)
                         Text(task)
                             .font(.system(size: 13))
@@ -140,7 +140,7 @@ struct TodoWidgetEntryView: View {
         }
         .frame(maxWidth: .infinity, alignment: .leading)
         .widgetURL(URL(string: "dstd://list/\(entry.listUID)"))
-        .containerBackground(Color(hex: entry.colorHex), for: .widget)
+        .containerBackground(ListColor.color(for: entry.colorHex), for: .widget)
     }
 }
 

@@ -37,16 +37,16 @@ struct ListFormView: View {
                 Text(title)
                     .font(.system(size: 12, design: .monospaced))
                     .tracking(2)
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(Theme.fg(0.4))
 
                 Spacer()
 
                 Button(action: submit) {
                     Image(systemName: "checkmark")
                         .font(.system(size: 13, weight: .semibold))
-                        .foregroundStyle(trimmed.isEmpty ? Color.white.opacity(0.3) : Theme.background)
+                        .foregroundStyle(trimmed.isEmpty ? Theme.fg(0.3) : Theme.background)
                         .frame(width: 30, height: 30)
-                        .background(trimmed.isEmpty ? Color.white.opacity(0.08) : Theme.ink)
+                        .background(trimmed.isEmpty ? Theme.fg(0.08) : Theme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 9))
                 }
                 .buttonStyle(.borderless)
@@ -61,10 +61,10 @@ struct ListFormView: View {
                 HStack(spacing: 12) {
                     RoundedRectangle(cornerRadius: 4)
                         .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
-                        .foregroundStyle(.white.opacity(0.28))
+                        .foregroundStyle(Theme.fg(0.28))
                         .frame(width: 18, height: 18)
 
-                    TextField("", text: $name, prompt: Text("List name").foregroundStyle(.white.opacity(0.25)))
+                    TextField("", text: $name, prompt: Text("List name").foregroundStyle(Theme.fg(0.25)))
                         .focused($focused)
                         .font(.system(size: 19))
                         .foregroundStyle(Theme.ink)
@@ -73,10 +73,10 @@ struct ListFormView: View {
                 }
                 .padding(.horizontal, 16)
                 .frame(height: 56)
-                .background(Color.white.opacity(0.05))
+                .background(Theme.fg(0.05))
                 .overlay(
                     RoundedRectangle(cornerRadius: 14)
-                        .strokeBorder(Color.white.opacity(focused ? 0.22 : 0.08), lineWidth: 1)
+                        .strokeBorder(Theme.fg(focused ? 0.22 : 0.08), lineWidth: 1)
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 14))
                 .contentShape(Rectangle())
@@ -89,11 +89,11 @@ struct ListFormView: View {
                             colorHex = hex
                         } label: {
                             RoundedRectangle(cornerRadius: 8)
-                                .fill(Color(hex: hex))
+                                .fill(ListColor.color(for: hex))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 8)
                                         .strokeBorder(
-                                            hex == colorHex ? Theme.ink : Color.white.opacity(0.15),
+                                            hex == colorHex ? Theme.ink : Theme.fg(0.15),
                                             lineWidth: hex == colorHex ? 1.6 : 1
                                         )
                                 )
@@ -110,7 +110,7 @@ struct ListFormView: View {
 
             Spacer()
         }
-        .background(Color(hex: colorHex).ignoresSafeArea())
+        .background(ListColor.color(for: colorHex).ignoresSafeArea())
         .presentationDetents([.medium])
         .presentationDragIndicator(.visible)
         .onAppear { focused = true }

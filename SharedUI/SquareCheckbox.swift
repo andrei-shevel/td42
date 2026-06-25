@@ -12,7 +12,7 @@ struct SquareCheckbox: View {
                 RoundedRectangle(cornerRadius: 4)
                     .fill(isOn ? Theme.ink : .clear)
                 RoundedRectangle(cornerRadius: 4)
-                    .strokeBorder(isOn ? Theme.ink : .white.opacity(0.32), lineWidth: 1.6)
+                    .strokeBorder(isOn ? Theme.ink : Theme.fg(0.32), lineWidth: 1.6)
                 CheckmarkShape()
                     .trim(from: 0, to: isOn ? 1 : 0)
                     .stroke(Theme.background, style: StrokeStyle(lineWidth: 2.2, lineCap: .square, lineJoin: .miter))

@@ -26,7 +26,7 @@ struct RootView: View {
     /// Mirrors the visible page so the safe areas match it.
     private var currentColor: Color {
         if (1...lists.count).contains(selection) {
-            return Color(hex: lists[selection - 1].colorHex)
+            return ListColor.color(for: lists[selection - 1].colorHex)
         }
         return Theme.background
     }

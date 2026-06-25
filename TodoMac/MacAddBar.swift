@@ -20,7 +20,7 @@ struct MacAddBar: View {
         HStack(spacing: 12) {
             RoundedRectangle(cornerRadius: 4)
                 .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
-                .foregroundStyle(.white.opacity(0.28))
+                .foregroundStyle(Theme.fg(0.28))
                 .frame(width: 18, height: 18)
 
             TextField(isEditing ? "Edit task" : "Add a task", text: $text)
@@ -35,7 +35,7 @@ struct MacAddBar: View {
                     .font(.system(size: isEditing ? 12 : 15, design: .monospaced))
                     .foregroundStyle(Theme.background)
                     .frame(width: 24, height: 24)
-                    .background(trimmed.isEmpty ? Color.white.opacity(0.08) : Theme.ink)
+                    .background(trimmed.isEmpty ? Theme.fg(0.08) : Theme.ink)
                     .clipShape(RoundedRectangle(cornerRadius: 7))
             }
             .buttonStyle(.borderless)
@@ -45,10 +45,10 @@ struct MacAddBar: View {
         }
         .padding(.horizontal, 14)
         .frame(height: 44)
-        .background(Color.white.opacity(0.05))
+        .background(Theme.fg(0.05))
         .overlay(
             RoundedRectangle(cornerRadius: 12)
-                .strokeBorder(Color.white.opacity(focused ? 0.18 : 0.08), lineWidth: 1)
+                .strokeBorder(Theme.fg(focused ? 0.18 : 0.08), lineWidth: 1)
         )
         .clipShape(RoundedRectangle(cornerRadius: 12))
         .contentShape(Rectangle())

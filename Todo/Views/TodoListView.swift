@@ -43,7 +43,7 @@ struct TodoListView: View {
     private var active: [TodoItem] { tasks.filter { !$0.done } }
     private var completed: [TodoItem] { tasks.filter(\.done) }
     private var listIsEmpty: Bool { showCompleted ? completed.isEmpty : active.isEmpty }
-    private var background: Color { Color(hex: list.colorHex) }
+    private var background: Color { ListColor.color(for: list.colorHex) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -83,7 +83,7 @@ struct TodoListView: View {
             } label: {
                 Image(systemName: "square.grid.2x2")
                     .font(.system(size: 14))
-                    .foregroundStyle(.white.opacity(0.5))
+                    .foregroundStyle(Theme.fg(0.5))
                     .frame(width: 32, height: 32)
                     .contentShape(Rectangle())
             }
@@ -94,7 +94,7 @@ struct TodoListView: View {
             Text(showCompleted ? "\(list.name.uppercased()) / COMPLETED" : list.name.uppercased())
                 .font(.system(size: 12, design: .monospaced))
                 .tracking(2)
-                .foregroundStyle(.white.opacity(0.4))
+                .foregroundStyle(Theme.fg(0.4))
 
             Spacer()
 
@@ -130,7 +130,7 @@ struct TodoListView: View {
                 Image(systemName: "ellipsis")
                     .rotationEffect(.degrees(90))
                     .font(.system(size: 16))
-                    .foregroundStyle(.white.opacity(0.65))
+                    .foregroundStyle(Theme.fg(0.65))
                     .frame(width: 32, height: 32)
                     .contentShape(Rectangle())
             }

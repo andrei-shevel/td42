@@ -20,7 +20,7 @@ struct AddBar: View {
         HStack(spacing: 12) {
             RoundedRectangle(cornerRadius: 4)
                 .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
-                .foregroundStyle(.white.opacity(0.28))
+                .foregroundStyle(Theme.fg(0.28))
                 .frame(width: 18, height: 18)
 
             SubmitRetainingTextField(
@@ -36,7 +36,7 @@ struct AddBar: View {
                     .font(.system(size: isEditing ? 14 : 18, design: .monospaced))
                     .foregroundStyle(Theme.background)
                     .frame(width: 28, height: 28)
-                    .background(trimmed.isEmpty ? Color.white.opacity(0.08) : Theme.ink)
+                    .background(trimmed.isEmpty ? Theme.fg(0.08) : Theme.ink)
                     .clipShape(RoundedRectangle(cornerRadius: 8))
             }
             .disabled(trimmed.isEmpty)
@@ -45,8 +45,8 @@ struct AddBar: View {
         }
         .padding(.horizontal, 14)
         .frame(height: 52)
-        .background(Color.white.opacity(0.05))
-        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Color.white.opacity(0.08), lineWidth: 1))
+        .background(Theme.fg(0.05))
+        .overlay(RoundedRectangle(cornerRadius: 14).strokeBorder(Theme.fg(0.08), lineWidth: 1))
         .clipShape(RoundedRectangle(cornerRadius: 14))
         .padding(.horizontal, 16)
         .onChange(of: editingItem?.persistentModelID) { _, _ in
@@ -99,7 +99,7 @@ private struct SubmitRetainingTextField: UIViewRepresentable {
         if field.text != text { field.text = text }
         field.attributedPlaceholder = NSAttributedString(
             string: placeholder,
-            attributes: [.foregroundColor: UIColor.white.withAlphaComponent(0.25)]
+            attributes: [.foregroundColor: UIColor(Theme.fg(0.25))]
         )
         if isFocused, !field.isFirstResponder, field.window != nil {
             DispatchQueue.main.async { field.becomeFirstResponder() }

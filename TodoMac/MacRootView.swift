@@ -66,10 +66,10 @@ struct MacRootView: View {
             ForEach(lists) { list in
                 HStack(spacing: 10) {
                     RoundedRectangle(cornerRadius: 4)
-                        .fill(Color(hex: list.colorHex))
+                        .fill(ListColor.color(for: list.colorHex))
                         .overlay(
                             RoundedRectangle(cornerRadius: 4)
-                                .strokeBorder(Color.white.opacity(0.25), lineWidth: 1)
+                                .strokeBorder(Theme.fg(0.25), lineWidth: 1)
                         )
                         .frame(width: 14, height: 14)
 
@@ -81,7 +81,7 @@ struct MacRootView: View {
 
                     Text(String(format: "%02d", list.tasks.filter { !$0.done }.count))
                         .font(.system(size: 11, design: .monospaced))
-                        .foregroundStyle(.white.opacity(0.4))
+                        .foregroundStyle(Theme.fg(0.4))
                 }
                 .tag(list.persistentModelID)
                 .contextMenu {
@@ -104,7 +104,7 @@ struct MacRootView: View {
                         .font(.system(size: 13))
                     Spacer()
                 }
-                .foregroundStyle(.white.opacity(0.55))
+                .foregroundStyle(Theme.fg(0.55))
                 .contentShape(Rectangle())
             }
             .buttonStyle(.borderless)

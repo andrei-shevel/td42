@@ -21,7 +21,7 @@ struct TaskRow: View {
                         .foregroundStyle(struck ? Theme.textDimmed : Theme.text)
                         .overlay(alignment: .leading) {
                             Rectangle()
-                                .fill(.white.opacity(0.4))
+                                .fill(Theme.fg(0.4))
                                 .frame(height: 1.2)
                                 .scaleEffect(x: struck ? 1 : 0, anchor: .leading)
                         }

@@ -40,7 +40,7 @@ struct MacTaskView: View {
     private var active: [TodoItem] { tasks.filter { !$0.done } }
     private var completed: [TodoItem] { tasks.filter(\.done) }
     private var listIsEmpty: Bool { showCompleted ? completed.isEmpty : active.isEmpty }
-    private var background: Color { Color(hex: list.colorHex) }
+    private var background: Color { ListColor.color(for: list.colorHex) }
 
     var body: some View {
         VStack(spacing: 0) {
@@ -237,7 +237,7 @@ private struct MacTaskRow: View {
             Button(action: onDelete) {
                 Text("×")
                     .font(.system(size: 16))
-                    .foregroundStyle(.white.opacity(0.5))
+                    .foregroundStyle(Theme.fg(0.5))
                     .frame(width: 22, height: 22)
                     .contentShape(Rectangle())
             }

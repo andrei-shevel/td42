@@ -34,7 +34,7 @@ struct MacListFormView: View {
                 Text(title)
                     .font(.system(size: 12, design: .monospaced))
                     .tracking(2)
-                    .foregroundStyle(.white.opacity(0.4))
+                    .foregroundStyle(Theme.fg(0.4))
 
                 Spacer()
 
@@ -43,9 +43,9 @@ struct MacListFormView: View {
                 } label: {
                     Image(systemName: "xmark")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(.white.opacity(0.55))
+                        .foregroundStyle(Theme.fg(0.55))
                         .frame(width: 26, height: 26)
-                        .background(Color.white.opacity(0.07))
+                        .background(Theme.fg(0.07))
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(.borderless)
@@ -55,9 +55,9 @@ struct MacListFormView: View {
                 Button(action: submit) {
                     Image(systemName: "checkmark")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(trimmed.isEmpty ? Color.white.opacity(0.3) : Theme.background)
+                        .foregroundStyle(trimmed.isEmpty ? Theme.fg(0.3) : Theme.background)
                         .frame(width: 26, height: 26)
-                        .background(trimmed.isEmpty ? Color.white.opacity(0.08) : Theme.ink)
+                        .background(trimmed.isEmpty ? Theme.fg(0.08) : Theme.ink)
                         .clipShape(RoundedRectangle(cornerRadius: 8))
                 }
                 .buttonStyle(.borderless)
@@ -73,7 +73,7 @@ struct MacListFormView: View {
                 HStack(spacing: 12) {
                     RoundedRectangle(cornerRadius: 4)
                         .strokeBorder(style: StrokeStyle(lineWidth: 1.5, dash: [3, 3]))
-                        .foregroundStyle(.white.opacity(0.28))
+                        .foregroundStyle(Theme.fg(0.28))
                         .frame(width: 18, height: 18)
 
                     TextField("List name", text: $name)
@@ -85,10 +85,10 @@ struct MacListFormView: View {
                 }
                 .padding(.horizontal, 14)
                 .frame(height: 48)
-                .background(Color.white.opacity(0.05))
+                .background(Theme.fg(0.05))
                 .overlay(
                     RoundedRectangle(cornerRadius: 12)
-                        .strokeBorder(Color.white.opacity(focused ? 0.22 : 0.08), lineWidth: 1)
+                        .strokeBorder(Theme.fg(focused ? 0.22 : 0.08), lineWidth: 1)
                 )
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
@@ -98,11 +98,11 @@ struct MacListFormView: View {
                             colorHex = hex
                         } label: {
                             RoundedRectangle(cornerRadius: 7)
-                                .fill(Color(hex: hex))
+                                .fill(ListColor.color(for: hex))
                                 .overlay(
                                     RoundedRectangle(cornerRadius: 7)
                                         .strokeBorder(
-                                            hex == colorHex ? Theme.ink : Color.white.opacity(0.15),
+                                            hex == colorHex ? Theme.ink : Theme.fg(0.15),
                                             lineWidth: hex == colorHex ? 1.6 : 1
                                         )
                                 )
@@ -119,7 +119,7 @@ struct MacListFormView: View {
             Spacer()
         }
         .frame(width: 400, height: 240)
-        .background(Color(hex: colorHex))
+        .background(ListColor.color(for: colorHex))
         .onAppear { focused = true }
     }
 

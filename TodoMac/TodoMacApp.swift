@@ -13,7 +13,6 @@ struct TodoMacApp: App {
     var body: some Scene {
         WindowGroup("Todo") {
             MacRootView()
-                .preferredColorScheme(.dark)
                 .frame(minWidth: 700, minHeight: 440)
         }
         .modelContainer(container)
