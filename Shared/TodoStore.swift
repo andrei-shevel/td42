@@ -3,7 +3,7 @@ import SwiftData
 
 /// Store location shared by the app and the widget via the App Group.
 enum TodoStore {
-    static let appGroupID = "group.io.bearrr.dstd"
+    static let appGroupID = "group.io.bearrr.td42"
 
     /// iOS shares the store with the widget through the App Group. The mac
     /// app has no widget and no group entitlement — its sandbox denies the
