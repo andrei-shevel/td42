@@ -139,7 +139,7 @@ struct TodoWidgetEntryView: View {
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .widgetURL(URL(string: "dstd://list/\(entry.listUID)"))
+        .widgetURL(URL(string: "td42://list/\(entry.listUID)"))
         .containerBackground(ListColor.color(for: entry.colorHex), for: .widget)
     }
 }

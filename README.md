@@ -55,7 +55,7 @@ Run the iOS app in the simulator from Xcode.
 
 ### Widget (`TodoWidget/`)
 
-The widget reads the same SwiftData store directly (read-only) through the App Group — there is no separate sync mechanism. The app pushes updates by calling `WidgetCenter.shared.reloadAllTimelines()` after any mutation (the timeline policy is `.never`). Configuration of which list to show is an `AppIntent` referencing `TodoList.uid`. Widget taps deep-link via `dstd://list/<uid>`.
+The widget reads the same SwiftData store directly (read-only) through the App Group — there is no separate sync mechanism. The app pushes updates by calling `WidgetCenter.shared.reloadAllTimelines()` after any mutation (the timeline policy is `.never`). Configuration of which list to show is an `AppIntent` referencing `TodoList.uid`. Widget taps deep-link via `td42://list/<uid>`.
 
 ### UI
 

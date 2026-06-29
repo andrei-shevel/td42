@@ -95,9 +95,9 @@ struct RootView: View {
         WidgetCenter.shared.reloadAllTimelines()
     }
 
-    /// Widget taps arrive as dstd://list/<uid>; jump to that list's page.
+    /// Widget taps arrive as td42://list/<uid>; jump to that list's page.
     private func openDeepLink(_ url: URL) {
-        guard url.scheme == "dstd", url.host() == "list" else { return }
+        guard url.scheme == "td42", url.host() == "list" else { return }
         let uid = url.lastPathComponent
         if let index = lists.firstIndex(where: { $0.uid == uid }) {
             selection = index + 1
